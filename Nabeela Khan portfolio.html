@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nabeela Khan portfolio</title>
+<meta name="claude:search" content="A dark-themed personal portfolio for a computer science student targeting data analyst, data engineer and automation roles. Opens with an introduction and contact buttons, then a featured data pipeline project with a flow diagram, three more project cards, skills by category, internship experience, education, certifications and contact links. Also known as a developer or data engineering portfolio website.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Dark single-theme page. Layout: sticky nav, left-aligned hero, one featured pipeline project, three smaller project cards, then quiet sections. Teal is the accent, amber marks labels only. */
+:root{--bg:#0A1016;--surface:#101A22;--surface-2:#15222C;--line:#1E2D38;--ink:#E7EEF3;--muted:#8CA0AE;--accent:#45BAC4;--accent-ink:#04171A;--signal:#E2A85F;--display:"Bricolage Grotesque",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+p{margin:0}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.i{width:18px;height:18px;flex:none}
+section[id]{scroll-margin-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></symbol>
+  <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-cert" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></symbol>
+</svg>
+
+<style>
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:56px}
+.brand{font-family:var(--display);font-weight:700;font-size:18px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;overflow-x:auto;scrollbar-width:none}
+.nav ul::-webkit-scrollbar{display:none}
+.nav li a{display:block;padding:6px 12px;border-radius:6px;color:var(--muted);text-decoration:none;font-size:14px;white-space:nowrap;transition:color .2s,background .2s}
+.nav li a:hover{color:var(--ink)}
+.nav li a.on{color:var(--accent);background:var(--surface)}
+@media (max-width:560px){.brand{display:none}}
+</style>
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top">Nabeela Khan</a>
+  <nav aria-label="Sections"><ul>
+    <li><a href="#projects">Projects</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#education">Education</a></li><li><a href="#contact">Contact</a></li>
+  </ul></nav>
+</div></header>
+
+<style>
+.hero{position:relative;padding:76px 0 64px;background:radial-gradient(600px 280px at 88% 0%,color-mix(in srgb,var(--accent) 13%,transparent),transparent 70%),radial-gradient(color-mix(in srgb,var(--ink) 7%,transparent) 1px,transparent 1.5px) 0 0/26px 26px}
+.hero .place{font-family:var(--mono);font-size:13px;color:var(--signal);letter-spacing:.03em}
+.hero h1{font-size:clamp(44px,9vw,84px);line-height:1;font-weight:700;letter-spacing:-.025em;margin:14px 0 0}
+.hero .role{font-family:var(--display);font-size:clamp(20px,3vw,26px);color:var(--muted);margin-top:14px;font-weight:500}
+.hero .intro{max-width:62ch;font-size:18px;margin-top:22px;color:var(--ink)}
+.targets{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:22px 0 0;padding:0}
+.targets li{font-family:var(--mono);font-size:12.5px;padding:3px 11px;border:1px solid var(--line);border-radius:99px;color:var(--muted);background:var(--surface)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;transition:border-color .2s,transform .2s,background .2s}
+.btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.primary:hover{background:color-mix(in srgb,var(--accent) 88%,#fff)}
+.btn.small{padding:7px 13px;font-size:14px}
+.rise{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.rise.d1{animation-delay:.08s}.rise.d2{animation-delay:.16s}.rise.d3{animation-delay:.24s}
+@keyframes rise{from{transform:translateY(10px)}to{transform:none}}
+</style>
+<section class="hero" id="top"><div class="wrap">
+  <p class="place rise">Bengaluru, India</p>
+  <h1 class="rise d1">Nabeela Khan</h1>
+  <p class="role rise d1">Data engineering, analytics and automation</p>
+  <p class="intro rise d2">Final-year Computer Science Engineering student interested in data engineering, analytics and AI-driven automation. Through academic and personal projects I have built Python-based data pipelines, worked with SQL and developed data-driven dashboards.</p>
+  <ul class="targets rise d2" aria-label="Roles I am looking for"><li>Data Analyst</li><li>Data Engineer</li><li>AI &amp; Automation Engineer</li></ul>
+  <div class="cta rise d3">
+    <a class="btn primary" href="#projects">View Projects <svg class="i" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a class="btn" href="#contact"><svg class="i" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-mail"/></svg> Contact Me</a>
+    <a class="btn" href="https://www.linkedin.com/in/nabeela-khan-627a492b1/"><svg class="i" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn</a>
+    <a class="btn" href="https://github.com/Nabeelanaushadkhan"><svg class="i" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-github"/></svg> GitHub</a>
+  </div>
+</div></section>
+
+<style>
+.block{padding:64px 0;border-top:1px solid var(--line)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--signal)}
+.block h2{font-size:clamp(28px,4.4vw,40px);font-weight:700;letter-spacing:-.015em;margin-top:8px}
+.block .sub{color:var(--muted);max-width:60ch;margin-top:10px}
+.tag{font-family:var(--mono);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:1px 10px;white-space:nowrap}
+.tag.feat{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.chips{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.chips li{font-family:var(--mono);font-size:12px;padding:2px 9px;border-radius:5px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink)}
+.feature{margin-top:34px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:28px 28px 26px;box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 10%,transparent),0 24px 60px -30px color-mix(in srgb,var(--accent) 30%,transparent)}
+.feature .head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.feature h3{font-size:clamp(24px,3.4vw,30px);font-weight:700}
+.feature .what{margin-top:12px;max-width:70ch;color:var(--muted)}
+.flow{display:flex;align-items:stretch;list-style:none;margin:26px 0 0;padding:0}
+.node{flex:1;min-width:0;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 14px 15px}
+.node .n{font-family:var(--mono);font-size:11px;color:var(--signal);letter-spacing:.06em}
+.node strong{display:block;margin-top:4px;font-family:var(--display);font-size:17px;line-height:1.25}
+.node span{display:block;margin-top:6px;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.link{flex:0 0 30px;align-self:center;display:flex;justify-content:center;color:var(--accent)}
+.link .i{animation:nudge 2.4s ease-in-out infinite}
+.link:nth-child(4) .i{animation-delay:.3s}.link:nth-child(6) .i{animation-delay:.6s}.link:nth-child(8) .i{animation-delay:.9s}
+@keyframes nudge{0%,100%{transform:translateX(0);opacity:.55}50%{transform:translateX(3px);opacity:1}}
+.feature ul.pts{margin:22px 0 0;padding-left:20px;max-width:72ch}
+.feature ul.pts li{margin:5px 0}
+.feature .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:22px}
+@media (max-width:760px){
+  .feature{padding:22px 18px}
+  .flow{flex-direction:column}
+  .link{flex:0 0 26px}
+  .link .i{transform:rotate(90deg);animation:none}
+}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:16px;margin-top:16px}
+.card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px;transition:border-color .2s,transform .2s}
+.card:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--line));transform:translateY(-2px)}
+.card .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.card h3{font-size:20px;font-weight:700;margin-top:14px;line-height:1.2}
+.card .what{color:var(--muted);margin-top:8px;font-size:15px}
+.card ul.pts{margin:14px 0 0;padding-left:18px;font-size:15px}
+.card ul.pts li{margin:4px 0}
+.card .chips{margin-top:16px}
+.card .btn{margin-top:auto;align-self:flex-start}
+.card .gap{flex:1;min-height:18px}
+</style>
+<section class="block" id="projects"><div class="wrap">
+  <p class="eyebrow">Selected work</p>
+  <h2>Projects</h2>
+  <p class="sub">Each project takes data from a source to something a person can read or act on. Individual and team work are marked on every card.</p>
+
+  <article class="feature">
+    <div class="head"><span class="tag feat">Featured</span><span class="tag">Individual project</span></div>
+    <h3 style="margin-top:14px">YouTube Gaming Analytics</h3>
+    <p class="what">An end-to-end data pipeline I built on my own. It collects gaming channel and video data, streams and processes it, stores the results and shows them on an interactive dashboard.</p>
+    <ol class="flow" aria-label="Pipeline: YouTube Data API to Apache Kafka to Apache Spark to MongoDB to Streamlit Dashboard">
+      <li class="node"><span class="n">01 SOURCE</span><strong>YouTube Data API</strong><span>Gaming channel and video data</span></li>
+      <li class="link" aria-hidden="true"><svg class="i" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow"/></svg></li>
+      <li class="node"><span class="n">02 STREAM</span><strong>Apache Kafka</strong><span>Streams the collected data</span></li>
+      <li class="link" aria-hidden="true"><svg class="i" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow"/></svg></li>
+      <li class="node"><span class="n">03 PROCESS</span><strong>Apache Spark</strong><span>Processes the stream</span></li>
+      <li class="link" aria-hidden="true"><svg class="i" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow"/></svg></li>
+      <li class="node"><span class="n">04 STORE</span><strong>MongoDB</strong><span>Holds the processed data</span></li>
+      <li class="link" aria-hidden="true"><svg class="i" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><use href="#i-arrow"/></svg></li>
+      <li class="node"><span class="n">05 SERVE</span><strong>Streamlit Dashboard</strong><span>Channels, videos, views, likes and engagement</span></li>
+    </ol>
+    <ul class="pts">
+      <li>Designed and built every stage of the pipeline, from API ingestion to the dashboard.</li>
+      <li>Connected Kafka, Spark and MongoDB so that data flows from collection to storage without manual steps.</li>
+      <li>Built the Streamlit dashboard to show channels, videos, views, likes and audience engagement.</li>
+    </ul>
+    <div class="foot">
+      <ul class="chips" aria-label="Technologies"><li>Python</li><li>YouTube Data API</li><li>Kafka</li><li>Spark</li><li>MongoDB</li><li>Streamlit</li></ul>
+      <a class="btn small" href="https://github.com/Nabeelanaushadkhan"><svg class="i" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-github"/></svg> GitHub profile</a>
+    </div>
+  </article>
+
+  <div class="grid">
+    <article class="card">
+      <div class="top"><span class="tag">Team of 4</span></div>
+      <h3>Smart City Transportation Analytics</h3>
+      <p class="what">A real-time traffic analytics system for Bangalore's road network, with congestion forecasting.</p>
+      <ul class="pts">
+        <li>Worked with teammates on a Kafka to Spark Structured Streaming pipeline for live traffic data.</li>
+        <li>Collaborated on the MongoDB integration for storing processed data.</li>
+        <li>Contributed to an LSTM with Attention model for congestion forecasting.</li>
+        <li>Worked on the Streamlit dashboard for live conditions and predictions.</li>
+      </ul>
+      <ul class="chips" aria-label="Technologies"><li>Python</li><li>Kafka</li><li>Spark Structured Streaming</li><li>MongoDB</li><li>TensorFlow</li><li>Keras</li><li>Streamlit</li></ul>
+      <div class="gap"></div>
+      <a class="btn small" href="https://github.com/Nabeelanaushadkhan/smart-traffic-analytics"><svg class="i" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-github"/></svg> View on GitHub</a>
+    </article>
+
+    <article class="card">
+      <div class="top"><span class="tag">Individual project</span></div>
+      <h3>Customer Shopping Behavior Analytics</h3>
+      <p class="what">An ETL and SQL analysis of customer shopping data, finished with a Power BI dashboard.</p>
+      <ul class="pts">
+        <li>Built a Pandas ETL pipeline that cleans raw data and loads it into SQLite.</li>
+        <li>Wrote SQL with CTEs, subqueries, aggregations and window functions to analyse revenue, customer behaviour, subscriptions, discounts and sales trends.</li>
+        <li>Presented the findings in a Power BI dashboard.</li>
+      </ul>
+      <ul class="chips" aria-label="Technologies"><li>Python</li><li>Pandas</li><li>SQLite</li><li>SQL</li><li>Power BI</li></ul>
+      <div class="gap"></div>
+      <a class="btn small" href="https://github.com/Nabeelanaushadkhan/Customer-Shopping-Behavior-Analytics"><svg class="i" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-github"/></svg> View on GitHub</a>
+    </article>
+
+    <article class="card">
+      <div class="top"><span class="tag">Analytics project</span></div>
+      <h3>Quick Commerce Sales &amp; Delivery Analysis</h3>
+      <p class="what">A sales and delivery analysis built with Pandas and presented in an interactive Power BI dashboard.</p>
+      <ul class="pts">
+        <li>Prepared a large sales dataset in Pandas and analysed revenue and product trends.</li>
+        <li>Built a Power BI dashboard with KPI cards, sales trends, delivery performance and platform-wise filtering.</li>
+      </ul>
+      <ul class="chips" aria-label="Technologies"><li>Python</li><li>Pandas</li><li>Power BI</li></ul>
+      <div class="gap"></div>
+      <a class="btn small" href="https://github.com/Nabeelanaushadkhan/quick-commerce-sales-analytics"><svg class="i" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-github"/></svg> View on GitHub</a>
+    </article>
+  </div>
+</div></section>
+
+<style>
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:30px}
+.group{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.group h3{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.07em;text-transform:uppercase;color:var(--signal);margin-bottom:12px}
+</style>
+<section class="block" id="skills"><div class="wrap">
+  <p class="eyebrow">Toolkit</p>
+  <h2>Skills</h2>
+  <p class="sub">The tools I have used in the projects above.</p>
+  <div class="skills">
+    <div class="group"><h3>Programming</h3><ul class="chips"><li>Python</li><li>SQL</li></ul></div>
+    <div class="group"><h3>Data Engineering</h3><ul class="chips"><li>Kafka</li><li>Spark</li><li>ETL</li></ul></div>
+    <div class="group"><h3>Databases</h3><ul class="chips"><li>MongoDB</li><li>SQLite</li></ul></div>
+    <div class="group"><h3>Data Analytics</h3><ul class="chips"><li>Pandas</li><li>NumPy</li><li>Power BI</li></ul></div>
+    <div class="group"><h3>Machine Learning</h3><ul class="chips"><li>Scikit-learn</li><li>TensorFlow</li><li>Keras</li><li>LSTM</li><li>Attention</li></ul></div>
+    <div class="group"><h3>Cloud &amp; Tools</h3><ul class="chips"><li>AWS</li><li>Git</li><li>GitHub</li><li>Linux</li></ul></div>
+    <div class="group"><h3>Dashboard Development</h3><ul class="chips"><li>Streamlit</li></ul></div>
+  </div>
+</div></section>
+
+<style>
+.entry{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+.entry .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px}
+.entry h3{font-size:20px;font-weight:700}
+.entry .when{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.entry .org{color:var(--muted);margin-top:2px}
+.entry p+p{margin-top:10px}
+.entry .btn{margin-top:14px}
+.stack{display:grid;gap:14px;margin-top:30px}
+.stack.two{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.certs{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px 24px}
+.certs li{display:flex;gap:10px;align-items:flex-start}
+.certs .i{color:var(--accent);margin-top:3px}
+.certs small{display:block;color:var(--muted);font-size:13.5px}
+</style>
+<section class="block" id="experience"><div class="wrap">
+  <p class="eyebrow">Experience</p>
+  <h2>Internship</h2>
+  <p class="sub">A cyber security internship completed during the sixth semester of my diploma.</p>
+  <div class="stack">
+    <div class="entry">
+      <div class="row"><h3>Cyber Security Intern</h3><span class="when">Jan 2024 to Apr 2024 &middot; 640 hours</span></div>
+      <p class="org">Athreya Technologies Pvt. Ltd., Hubballi</p>
+      <p>Worked on the project <strong>IDS Using Honeypot</strong>, capturing and analysing potentially malicious network activity.</p>
+      <a class="btn small" href="https://drive.google.com/file/d/1QHMbPfZbHzAiO7Lz4HamdYpwT6psDUaK/view?usp=sharing"><svg class="i" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-out"/></svg> View internship certificate</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="block" id="education"><div class="wrap">
+  <p class="eyebrow">Background</p>
+  <h2>Education and certifications</h2>
+  <div class="stack two">
+    <div class="entry">
+      <div class="row"><h3>B.E. Computer Science Engineering</h3></div>
+      <p class="org">Bangalore Institute of Technology</p>
+      <p><span class="when" style="font-family:var(--mono);font-size:13px;color:var(--muted)">2024 to 2027</span> &middot; CGPA 8.5</p>
+    </div>
+    <div class="entry">
+      <div class="row"><h3>Diploma in Computer Science</h3></div>
+      <p class="org">KLE's Smt. C. I. Munavalli Polytechnic</p>
+      <p><span class="when" style="font-family:var(--mono);font-size:13px;color:var(--muted)">2021 to 2024</span> &middot; CGPA 9.6</p>
+    </div>
+  </div>
+  <div class="stack">
+    <div class="entry">
+      <div class="row"><h3>Certifications</h3></div>
+      <ul class="certs">
+        <li><svg class="i" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-cert"/></svg><div>Getting Started with Generative AI<small>IBM &middot; Mar 2026</small></div></li>
+        <li><svg class="i" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-cert"/></svg><div>GenAI Powered Data Analytics Job Simulation<small>Forage &middot; Mar 2026</small></div></li>
+        <li><svg class="i" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-cert"/></svg><div>Data Engineering on AWS: Foundations<small>AWS &middot; Jul 2025</small></div></li>
+        <li><svg class="i" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-cert"/></svg><div>AWS for Data Science<small>Simplilearn &middot; Jul 2025</small></div></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.contact-box{margin-top:30px;background:linear-gradient(135deg,var(--surface),var(--surface-2));border:1px solid var(--line);border-radius:14px;padding:30px 28px}
+.contact-box p{max-width:58ch;color:var(--muted)}
+.mail{display:block;font-family:var(--mono);font-size:clamp(15px,3.6vw,20px);color:var(--ink);margin-top:18px;word-break:break-all}
+.contact-box .cta{margin-top:22px}
+footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px}
+footer .fl{display:flex;gap:18px;flex-wrap:wrap}
+footer a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+footer a:hover{color:var(--accent)}
+</style>
+<section class="block" id="contact"><div class="wrap">
+  <p class="eyebrow">Contact</p>
+  <h2>Let's talk</h2>
+  <div class="contact-box">
+    <p>I am looking for data analyst, data engineer and AI and automation roles. Email is the fastest way to reach me, and I am happy to share more about any project.</p>
+    <span class="mail">nabeelakhan9869@gmail.com</span>
+    <div class="cta">
+      <a class="btn primary" href="mailto:nabeelakhan9869@gmail.com"><svg class="i" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-mail"/></svg> Send an email</a>
+      <a class="btn" href="https://www.linkedin.com/in/nabeela-khan-627a492b1/"><svg class="i" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-linkedin"/></svg> LinkedIn</a>
+      <a class="btn" href="https://github.com/Nabeelanaushadkhan"><svg class="i" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-github"/></svg> GitHub</a>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>&copy; 2026 Nabeela Khan &middot; Bengaluru, India</span>
+  <div class="fl">
+    <a href="https://www.linkedin.com/in/nabeela-khan-627a492b1/"><svg class="i" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+    <a href="https://github.com/Nabeelanaushadkhan"><svg class="i" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+    <a href="mailto:nabeelakhan9869@gmail.com"><svg class="i" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-mail"/></svg>Email</a>
+  </div>
+</div></footer>
+
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.nav li a'));
+  var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+  if(!('IntersectionObserver' in window))return;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting&&map[e.target.id]){links.forEach(function(a){a.classList.remove('on')});map[e.target.id].classList.add('on')}
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});
+})();
+</script>
+</body>
+</html>
